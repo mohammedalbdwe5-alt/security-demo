@@ -1,0 +1,66 @@
+
+
+html = r'''<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العين بالعين والبادي اظلم</title>
+<style>
+  :root{color-scheme:dark;--bg:#0c1630;--card:#142246;--line:#2b3d6e;--text:#eef2ff;--soft:#a9b6da;--accent:#ffc857;--ok:#5fe0b0}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.8}
+  main{width:min(580px,100%);text-align:center}
+  .note{position:sticky;top:0;background:var(--accent);color:#231a02;border-radius:8px;padding:5px;font-weight:700;font-size:14px}
+  h1{font-size:clamp(24px,6.5vw,34px);margin:16px 0 4px}
+  .ring{--p:0;width:160px;height:160px;margin:18px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0)}
+  .ring span{width:136px;height:136px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:34px;font-weight:700}
+  #log{direction:ltr;text-align:left;height:220px;overflow-y:auto;background:#050a18;border:1px solid var(--line);border-radius:12px;padding:12px;font:13px/1.9 ui-monospace,Consolas,monospace;color:var(--ok);white-space:pre-wrap;margin-bottom:14px}
+  button{width:100%;border:0;border-radius:12px;padding:14px;background:var(--accent);color:#231a02;font-family:inherit;font-weight:700;font-size:17px;cursor:pointer}
+  button:disabled{opacity:.6}
+  .result{margin-top:16px;background:var(--card);border-radius:16px;padding:16px;text-align:right}
+</style>
+</head>
+<body>
+<main>
+  <div class="note">محاكاة تعليمية: البيانات كلها خيالية</div>
+  <h1>مختبر الأمن السيبراني</h1>
+  <p>فحص لخادم .</p>
+  <div class="ring" id="ring"><span id="pct">0%</span></div>
+  <div id="log" aria-live="polite">lab@training:~$ _</div>
+  <button id="start">بدء الفحص </button>
+  <section class="result" id="result" hidden>
+    <strong>فحص جهازك، وتم ارسال جميع ملفات الواتساب و واتساب الاعمال .</strong>
+    <p>بيش مره تانيه معاش تلعب يا ابغل</p>
+  </section>
+</main>
+<script>
+const lines=[
+  "[SIM] connecting to lab-server.example ...",
+  "[SIM] scanning training ports 1-1024",
+  "[SIM] port 22  open",
+  "[SIM] port 80  open",
+  "[SIM] checking software versions",
+  "[WARN] outdated demo service found",
+  "[WARN] weak password on demo account",
+  "[SIM] writing training report",
+  "[DONE] simulation finished"
+];
+const $=id=>document.getElementById(id);
+$('start').onclick=async()=>{
+  const b=$('start');b.disabled=true;$('result').hidden=true;$('log').textContent='';
+  for(let i=0;i<lines.length;i++){
+    await new Promise(r=>setTimeout(r,400+Math.random()*600));
+    $('log').textContent+=lines[i]+"\n";$('log').scrollTop=$('log').scrollHeight;
+    const p=Math.round((i+1)*100/lines.length);
+    $('ring').style.setProperty('--p',p);$('pct').textContent=p+'%';
+  }
+  $('result').hidden=false;b.disabled=false;b.textContent='إعادة الفحص';
+};
+</script>
+</body>
+</html>'''
+
+path = Path(file).with_name("security_lab_demo.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created: {path}")
